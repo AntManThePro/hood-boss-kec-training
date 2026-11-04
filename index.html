@@ -56,9 +56,6 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--c))}
 .toast{position:fixed;right:14px;bottom:14px;background:#0c1a15;border:1px solid #00ff8770;padding:10px 12px;border-radius:10px;display:none;z-index:80}
 .toast.show{display:block}
-.gate{display:none;position:fixed;inset:0;z-index:90;background:#07070acc;place-items:center;padding:18px}
-.gate.open{display:grid}
-.gate-card{width:min(420px,100%);border:1px solid #00ff8770;background:#0b1216;border-radius:16px;padding:18px}
 .cert{position:relative;margin-top:8px;padding:28px 22px 22px;background:linear-gradient(#0c1014,#10140e);border:2px solid #c9a22788;border-radius:18px;text-align:center}
 .cert-kicker{font:11px ui-monospace,monospace;letter-spacing:.28em;color:var(--y)}
 .cert h2{margin:8px 0 6px;font-size:clamp(26px,5vw,40px);color:#f6e7b2}
@@ -99,8 +96,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
     <div class="drops">
       <div class="dd" id="pathDD"><button class="dd-btn" type="button" onclick="toggleMenu('pathDD',event)"><span class="k" id="pathBtnK">PATH</span><span class="v" id="pathBtnVal">Level 1</span></button><div class="dd-panel"><input class="dd-search" placeholder="Filter paths" oninput="filterDrop('pathDD')"><div class="dd-list" id="pathList"></div></div></div>
       <div class="dd" id="modDD"><button class="dd-btn" type="button" onclick="toggleMenu('modDD',event)"><span class="k" id="modBtnK">MODULE</span><span class="v" id="modBtnVal">Open modules</span></button><div class="dd-panel"><input class="dd-search" placeholder="Jump module" oninput="filterDrop('modDD')"><div class="dd-list" id="modList"></div></div></div>
-      <div class="dd" id="actDD"><button class="dd-btn" type="button" onclick="toggleMenu('actDD',event)"><span class="k">ACTIONS</span><span class="v">Record / Reset</span></button><div class="dd-panel"><div class="dd-list"><button class="dd-item" type="button" onclick="exportRecord()">Training Record</button><button class="dd-item" type="button" onclick="resetProgress()">Reset Progress</button></div></div></div>
-      <button class="dd-btn" type="button" onclick="toggleAudience(event)"><span class="k">AUDIENCE</span><span class="v" id="audVal">Technician</span></button>
+      <div class="dd" id="actDD"><button class="dd-btn" type="button" onclick="toggleMenu('actDD',event)"><span class="k">ACTIONS</span><span class="v">Record / Reset</span></button><div class="dd-panel"><div class="dd-list"><button class="dd-item" type="button" onclick="exportRecord()">Training Record</button><button class="dd-item" type="button" onclick="exportJSON()">Export Progress (JSON)</button><button class="dd-item" type="button" onclick="resetProgress()">Reset Progress</button></div></div></div>
       <div class="dd" id="appDD"><button class="dd-btn" type="button" onclick="toggleMenu('appDD',event)"><span class="k">NEXUS APPS</span><span class="v">Open related tools</span></button><div class="dd-panel"><div class="dd-list" id="appList"></div></div></div>
     </div>
   </div>
@@ -131,7 +127,6 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <div class="credit">Designed and created by <b>NEXUS</b> &middot; NExtended Xperimental USers &middot; Built for Hood Boss &middot; github.com/AntManThePro/hood-boss-kec-training</div>
 </div>
 <div class="toast" id="toast"></div>
-<div class="gate" id="mgrGate"><form class="gate-card" onsubmit="unlockManager(event)"><h3>Manager tools</h3><input id="mgrPass" class="text-input" type="password" placeholder="Manager code"><div id="mgrErr"></div><button class="btn primary" type="submit">Unlock</button> <button class="btn" type="button" onclick="closeGate()">Cancel</button></form></div>
 <script src="data-new-tech.js"></script>
 <script src="data-experienced-tech.js"></script>
 <script src="data-team-lead.js"></script>
